@@ -38,5 +38,7 @@ data = {
 }
 page = (ROOT / "src/dashboard_template.html").read_text(encoding="utf-8")
 (ROOT / "dashboard").mkdir(exist_ok=True)
-(ROOT / "dashboard/index.html").write_text(page.replace("/*DATA*/", json.dumps(data)), encoding="utf-8")
-print("Saved dashboard/index.html")
+rendered = page.replace("/*DATA*/", json.dumps(data))
+for output in (ROOT / "dashboard/index.html", ROOT.parent / "index.html"):
+    output.write_text(rendered, encoding="utf-8")
+print("Saved dashboard/index.html and ../index.html")

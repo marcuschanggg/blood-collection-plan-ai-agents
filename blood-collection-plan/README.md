@@ -5,7 +5,7 @@
 **Answer so far:** start with Klang Valley (about 13 of every 20 extra drives), on Tuesday to Thursday evenings. 20 drives would cover only about 16% of the gap, and closing it would take about 126.
 
 - [One-page recommendation](RECOMMENDATION.md)
-- Dashboard with a drive planner: download `dashboard/index.html` and open it in a browser
+- [Open the dashboard with a drive planner](https://marcuschanggg.github.io/blood-collection-plan-ai-agents/)
 - [How AI was used](HOW_AI_WAS_USED.md)
 
 **Status:** the forecast is provisional and will be finalised on 11 January 2027, before Ramadan starts (8 February 2027, tentative).
