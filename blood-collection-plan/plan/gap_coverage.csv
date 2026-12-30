@@ -1,0 +1,10 @@
+drive_size,donations_per_drive,drives,donations,share_of_gap_pct,drives_to_close_gap
+low,30,10,300,4.8,210
+low,30,20,600,9.5,210
+low,30,30,900,14.3,210
+middle,50,10,500,8.0,126
+middle,50,20,1000,15.9,126
+middle,50,30,1500,23.9,126
+high,100,10,1000,15.9,63
+high,100,20,2000,31.8,63
+high,100,30,3000,47.7,63

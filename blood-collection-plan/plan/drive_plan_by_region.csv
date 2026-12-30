@@ -1,0 +1,13 @@
+region,gap_per_day,gap_28_days,drives_10,drives_20,drives_30,drives_20_simple_rule,drives_20_last_ramadan
+Klang Valley,145.3,4068,7,13,20,11,14
+Pulau Pinang,18.3,512,1,2,3,1,2
+Johor,9.9,277,1,1,1,2,0
+Kelantan,9.8,274,1,1,1,1,1
+Pahang,9.0,252,0,1,1,1,1
+Sarawak,8.4,235,0,1,1,1,1
+Negeri Sembilan,8.1,227,0,1,1,1,0
+Kedah,6.7,188,0,0,1,1,0
+Melaka,6.2,174,0,0,1,0,1
+Perak,2.2,62,0,0,0,1,0
+Sabah,1.0,28,0,0,0,0,0
+Terengganu,-0.4,-11,0,0,0,0,0

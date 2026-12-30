@@ -1,0 +1,7 @@
+duckdb==2.0.1
+holidays==0.111
+pandas==2.2.3
+matplotlib==3.10.8
+scikit-learn==1.8.0
+statsmodels==0.14.6
+ipykernel==6.29.5

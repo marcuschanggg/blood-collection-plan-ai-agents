@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramadan 2027 Blood Collection Plan</title>
+<style>
+:root{color-scheme:light;--ink:#191919;--muted:#666;--grid:#e7e7e7;--blue:#257de0;--orange:#f47230}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f6;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1060px;margin:auto;padding:32px 20px 48px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:18px;line-height:1.3;margin:0 0 4px}
+p{margin:0}.sub{color:var(--muted);font-size:14px}
+.tiles,.two{display:grid;gap:16px;margin-top:20px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.card{background:#fff;border:1px solid var(--grid);border-radius:8px;padding:18px;min-width:0}
+.big{font-size:30px;font-weight:600;line-height:1.2}
+svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-size:13px;fill:var(--ink)}svg .m{fill:var(--muted)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+.controls{display:flex;flex-wrap:wrap;gap:16px 32px;margin:14px 0}label{font-size:14px;display:block}
+input[type=range]{width:240px;max-width:100%;display:block;accent-color:var(--blue)}select{font:inherit;padding:4px 8px;display:block;margin-top:4px}
+.answer{font-size:18px;margin-bottom:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;border-radius:5px;display:none;max-width:260px}
+ul{margin:8px 0 0;padding-left:20px}a{color:#1b62b3}
+</style>
+</head>
+<body>
+<main>
+<h1>Ramadan 2027 blood collection plan, Malaysia</h1>
+<p class="sub" id="status"></p>
+<section class="tiles" id="tiles"></section>
+<section class="two">
+  <div class="card"><h2>Donations fall every Ramadan</h2><p class="sub">Average donations a day. 2027 is a forecast.</p>
+    <div class="key"><span><i style="background:var(--blue)"></i>Normal</span><span><i style="background:var(--orange)"></i>Ramadan</span></div><svg id="years" viewBox="0 0 460 260" role="img" aria-label="Normal and Ramadan donations a day by year"></svg></div>
+  <div class="card"><h2>Midweek takes most of the loss</h2><p class="sub">Donations lost a day in Ramadan, 2022-2026 average. Below 0 is a rise.</p>
+    <svg id="days" viewBox="0 0 460 285" role="img" aria-label="Donations lost by weekday"></svg></div>
+</section>
+<section class="card" style="margin-top:16px">
+  <h2>Drive planner</h2><p class="sub">Shares extra drives between regions in proportion to the forecast gap.</p>
+  <div class="controls">
+    <label>Extra drives: <b id="n"></b><input type="range" id="drives" min="5" max="150" step="1" value="20"></label>
+    <label>Donations per drive<select id="size"><option value="30">30 (low)</option><option value="50" selected>50 (middle)</option><option value="100">100 (high)</option></select></label>
+  </div>
+  <p class="answer" id="answer" aria-live="polite"></p>
+  <div class="scroll"><table><thead><tr><th>Region</th><th>Normal a day</th><th>Forecast a day</th><th>Gap a day</th><th>Gap over 28 days</th><th>Extra drives</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="card" style="margin-top:16px"><h2>Read this with care</h2>
+<ul class="sub"><li>The data counts donations. It does not show hospital demand or blood stock.</li>
+<li>Coverage assumes every donation at an extra drive is a new one. Some donors would have given elsewhere, so the real effect is smaller.</li>
+<li>Regional forecasts are rough guides: in tests, 58% of results fell inside the expected range.</li>
+<li>Sources: <a href="https://data.gov.my/data-catalogue/blood_donations_state">Daily Blood Donations by Blood Group &amp; State</a> (CC BY 4.0) and the <a href="https://pdn.gov.my/v2/images/penganjur_kempen/GARIS_PANDUAN_PENGANJURAN_KEMPEN_DERMA_DARAH_Jan_2025.pdf">National Blood Centre organiser guideline</a>, January 2025.</li></ul></section>
+</main><div id="tip"></div>
+<script>
+const D=/*DATA*/;
+const $=id=>document.getElementById(id),f=x=>Math.round(x).toLocaleString("en"),f1=x=>(Math.abs(x)<.05?0:x).toFixed(1);
+// Same rule as src/04_drive_plan.py: whole shares first, leftovers to the largest remainders
+function shareOut(gaps,n){const g=gaps.map(x=>Math.max(0,x)),t=g.reduce((a,b)=>a+b,0),e=g.map(x=>n*x/t),w=e.map(Math.floor);
+  const order=e.map((x,i)=>i).sort((a,b)=>(e[b]-w[b])-(e[a]-w[a])||a-b);let left=n-w.reduce((a,b)=>a+b,0);for(let k=0;k<left;k++)w[order[k]]++;return w}
+const N=D.regions.reduce((a,r)=>a+r.normal,0),F=D.regions.reduce((a,r)=>a+r.forecast,0),G=28*D.regions.reduce((a,r)=>a+r.gap,0);
+$("status").textContent=`Data to ${D.data_up_to}. ${D.status.startsWith("PROV")?"Provisional forecast: final version due 11 January 2027.":"Final forecast."} Ramadan is expected to start on 8 February 2027.`;
+$("tiles").innerHTML=[[f(F),`donations a day expected in Ramadan, against ${f(N)} normally`],[Math.round(100*(1-F/N))+"%","expected fall"],["~"+f(Math.round(G/100)*100),"fewer donations over 28 days"],[Math.round(100*D.regions[0].gap*28/G)+"%",`of the gap is in ${D.regions[0].region}`]].map(([a,b])=>`<div class="card"><div class="big">${a}</div><p class="sub">${b}</p></div>`).join("");
+const tip=t=>`data-tip="${t}"`;
+{const m=2000,y=v=>225-v/m*205;let s="";for(const v of[0,500,1000,1500,2000])s+=`<line x1="42" x2="455" y1="${y(v)}" y2="${y(v)}" stroke="#e7e7e7"/><text class="m" x="36" y="${y(v)+4}" text-anchor="end">${v.toLocaleString("en")}</text>`;
+D.years.forEach((r,i)=>{const x=52+i*68,b=(v,dx,c)=>`<rect x="${x+dx}" y="${y(v)}" width="24" height="${225-y(v)}" rx="3" fill="${c}"/>`;
+s+=`<g ${tip(`${r.year}: normal ${f(r.normal)}, Ramadan ${f(r.ramadan)} (${Math.round(100*(r.ramadan/r.normal-1))}%)`)}><rect x="${x-6}" y="15" width="64" height="235" fill="transparent"/>${b(r.normal,0,"#257de0")}${b(r.ramadan,26,"#f47230")}<text x="${x+25}" y="245" text-anchor="middle">${r.year}${r.year==2027?" (f)":""}</text></g>`});$("years").innerHTML=s}
+{const x=v=>155+v*.5;let s="";D.weekdays.forEach((r,i)=>{const y=8+i*39,a=x(Math.min(0,r.lost)),w=Math.abs(r.lost)*.5;
+s+=`<g ${tip(`${r.weekday}: ${f(r.normal)} normally, ${f(r.ramadan)} in Ramadan`)}><rect x="0" y="${y-6}" width="460" height="38" fill="transparent"/><text x="0" y="${y+17}">${r.weekday}</text><rect x="${a}" y="${y}" width="${w}" height="24" rx="3" fill="#257de0"/><text x="${x(Math.max(0,r.lost))+6}" y="${y+17}">${f(r.lost)}</text></g>`});
+$("days").innerHTML=s+`<line x1="${x(0)}" x2="${x(0)}" y1="0" y2="272" stroke="#c2c2c2"/>`}
+function update(){const n=+$("drives").value,z=+$("size").value,w=shareOut(D.regions.map(r=>r.gap),n);$("n").textContent=n;
+$("answer").innerHTML=`<b>${n} drives</b> would collect about <b>${f(n*z)}</b> donations, or <b>${Math.round(100*n*z/G)}%</b> of the gap. Closing it fully would take about ${Math.ceil(G/z)} drives.`;
+$("rows").innerHTML=D.regions.map((r,i)=>`<tr><td>${r.region}</td><td>${f(r.normal)}</td><td>${f(r.forecast)}</td><td>${f1(r.gap)}</td><td>${f(r.gap*28)}</td><td><b>${w[i]}</b></td></tr>`).join("")}
+$("drives").oninput=$("size").onchange=update;update();
+document.addEventListener("pointermove",e=>{const g=e.target.closest&&e.target.closest("[data-tip]"),t=$("tip");if(!g){t.style.display="none";return}t.textContent=g.dataset.tip;t.style.display="block";t.style.left=Math.min(e.clientX+12,innerWidth-t.offsetWidth-8)+"px";t.style.top=e.clientY+14+"px"});
+</script>
+</body></html>

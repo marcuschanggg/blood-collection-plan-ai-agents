@@ -1,0 +1,13 @@
+forecast_year,region,normal_per_day,forecast_per_day,gap_per_day,gap_low,gap_high,change_pct,method,data_up_to,status
+2027,Klang Valley,668.2,522.9,145.3,95.5,149.2,-21.7,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Pulau Pinang,128.5,110.1,18.3,3.9,35.2,-14.3,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Johor,132.0,122.2,9.9,-6.8,37.1,-7.5,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Kelantan,54.2,44.3,9.8,0.1,15.9,-18.2,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Pahang,62.8,53.8,9.0,2.9,15.0,-14.3,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Sarawak,114.7,106.3,8.4,-3.5,20.0,-7.3,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Negeri Sembilan,48.6,40.5,8.1,4.8,19.4,-16.7,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Kedah,52.1,45.4,6.7,4.5,23.0,-12.9,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Melaka,73.1,66.9,6.2,-4.0,11.5,-8.4,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Perak,120.3,118.1,2.2,-4.1,19.3,-1.8,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Sabah,94.6,93.6,1.0,-2.6,4.3,-1.0,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
+2027,Terengganu,53.0,53.5,-0.4,-11.5,6.4,0.8,Average of two,2026-12-27,PROVISIONAL (42 of 56 days)
